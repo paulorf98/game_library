@@ -21,7 +21,7 @@ classes e organização básica de pastas.
 ## Instalação
 
 ```bash
-git clone https://github.com/paulorf98/game_library
+git clone https://github.com/paulorf98/game_library.git
 cd game_library
 
 python -m venv .venv
