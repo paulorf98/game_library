@@ -4,7 +4,7 @@ CLI em Python para cadastrar jogadores e gerenciar uma biblioteca pessoal
 de jogos favoritos com nick e horas jogadas por título.
 
 Projeto de aprendizado: terminal interativo, persistência em JSON, 
-classes e organização básica de pastas.
+classes, type hints e organização básica de pastas.
 
 ## Funcionalidades
 
@@ -55,13 +55,26 @@ Ao listar, copie o **ID completo** do jogador para usar na opção de remoção.
 ```
 game_library/
 ├── system/
-│   ├── __main__.py          # Ponto de entrada — loop do menu principal
+|   ├── __init__.py
+│   ├── __main__.py  # Loop do menu principal
+|   ├── type_aliases  # TypedDicts e aliases de tipos
+|   |
 │   ├── cli/
-│   │   └── ui.py              # Componentes visuais do terminal (menu, erros)
+|   |   ├── __init__.py
+│   │   └── ui.py    # Componentes visuais do terminal (menu, erros)
+|   |
 │   ├── database/
-│   │   └── data.py            # Leitura, gravação e validação do JSON
-│   └── models/
-│       └── gamer.py           # Classe Gamer e funções de cadastro/listagem/remoção
+|   |   ├── __init__.py
+│   │   └── data.py  # Leitura, gravação e validação do JSON
+|   |
+│   ├── models/
+|   |    ├── __init__.py
+│   |    └── gamer.py # Classe Gamer e funções de cadastro/listagem/remoção
+|   |
+|   └── services/
+|        ├── __init__.py
+|        └── game_services.py # Funções de cadastro/listagem/remoção
+|   
 ├── storage/
 │   └── database.json          # Banco local (criado em runtime; não versionado)
 ├── requirements.txt
@@ -88,7 +101,7 @@ Objetos `Gamer` vivem na memória durante a execução. Para persistir, são con
         "nome": "paulo",
         "favoritos": [
             {
-                "nome do jogo": "Elden Ring",
+                "nome_do_jogo": "Elden Ring",
                 "nick": "paulor",
                 "horas": 45.5
             }

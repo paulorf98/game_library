@@ -1,29 +1,28 @@
-from system.models.gamer import add_gamer, list_gamers, remove_gamer
-from system.database.data import ensure_dependencies
-import system.cli.ui as ui
+from system.services import add_gamer, list_gamers, remove_gamer
+from system.cli import ui
 
 def main():
-    ensure_dependencies()
 
     while True:
         ui.main_menu()
 
         choice = input('\nSua escolha: ')
 
-        if choice == '1':
-            add_gamer()
+        match choice:
+            case "1":
+                add_gamer()
 
-        elif choice == '2':
-            list_gamers()
+            case "2":
+                list_gamers()
 
-        elif choice == '3':
-            remove_gamer()
+            case "3":
+                remove_gamer()
 
-        elif choice == '4':
-            break
+            case "0":
+                break
 
-        else:
-            ui.show_error('Digite uma opção adequada!')
+            case _:
+                ui.show_error('Digite uma opção adequada!')
 
 
 if __name__ == '__main__':
